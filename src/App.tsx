@@ -14,7 +14,7 @@ export default function App() {
   ]);
   const [text, setText] = createSignal("");
 
-  const addTest = (event: SubmitEvent) => {
+  const addTodo = (event: SubmitEvent) => {
     event.preventDefault();
     if (!text().trim()) return;
     setTodo((draft) => {
@@ -31,10 +31,13 @@ export default function App() {
       }
     });
   };
+  const deletedTodo = (id: number) => {
+    setTodo((draft) => draft.filter((item) => item.id !== id))
+  }
 
   return (
     <>
-      <form onSubmit={addTest}>
+      <form onSubmit={addTodo}>
         <input
           type="text"
           value={text()}
@@ -53,6 +56,7 @@ export default function App() {
                 onChange={() => toggleTodo(todo.id)}
               />
               <span class={{ done: todo.done}}>{todo.text}</span>
+              <button onClick={() => deletedTodo(todo.id)}>削除</button>
             </li>
           )}
         </For>
