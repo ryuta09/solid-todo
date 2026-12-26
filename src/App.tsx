@@ -1,15 +1,14 @@
 import { createSignal, createStore, For } from "solid-js";
-import logo from "./logo.svg";
 import "./App.css";
 
-type Todos = {
+type Todo = {
   id: number;
   text: string;
   done: boolean;
 };
 
 export default function App() {
-  const [todos, setTodo] = createStore<Todos[]>([
+  const [todos, setTodo] = createStore<Todo[]>([
     { id: 1, text: "Solid.js学習中", done: false },
     { id: 2, text: "買い物", done: false },
   ]);
@@ -17,7 +16,7 @@ export default function App() {
 
   const addTest = (event: SubmitEvent) => {
     event.preventDefault()
-    if(!text()) return
+    if(!text().trim()) return
     setTodo((draft) => { 
       draft.push({id: Date.now(), text: text(), done: false})
      })
