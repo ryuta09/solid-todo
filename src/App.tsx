@@ -12,25 +12,50 @@ export default function App() {
     { id: 1, text: "Solid.js学習中", done: false },
     { id: 2, text: "買い物", done: false },
   ]);
-  const [text, setText] = createSignal('');
+  const [text, setText] = createSignal("");
 
   const addTest = (event: SubmitEvent) => {
-    event.preventDefault()
-    if(!text().trim()) return
-    setTodo((draft) => { 
-      draft.push({id: Date.now(), text: text(), done: false})
-     })
-    setText('')
-  }
+    event.preventDefault();
+    if (!text().trim()) return;
+    setTodo((draft) => {
+      draft.push({ id: Date.now(), text: text(), done: false });
+    });
+    setText("");
+  };
+
+  const toggleTodo = (id: number) => {
+    setTodo((draft) => {
+      const todo = draft.find((item) => item.id === id);
+      if (todo) {
+        todo.done = !todo.done;
+      }
+    });
+  };
+
   return (
     <>
       <form onSubmit={addTest}>
-        <input type="text" value={text()} onInput={(e) => setText(e.currentTarget.value)}/>
+        <input
+          type="text"
+          value={text()}
+          onInput={(e) => setText(e.currentTarget.value)}
+        />
         <button type="submit">追加</button>
       </form>
-      
+
       <ul>
-        <For each={todos}>{(todo) => <li>{todo.text}</li>}</For>
+        <For each={todos}>
+          {(todo) => (
+            <li>
+              <input
+                type="checkbox"
+                checked={todo.done}
+                onChange={() => toggleTodo(todo.id)}
+              />
+              <span class={{ done: todo.done}}>{todo.text}</span>
+            </li>
+          )}
+        </For>
       </ul>
     </>
   );
