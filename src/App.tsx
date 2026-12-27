@@ -41,8 +41,8 @@ export default function App() {
   const remaining = () => todos.filter((todo) => !todo.done).length;
 
   const visibleTodos = () => {
-    if (filter() === "active") return todos.filter((todo) => todo.done);
-    if (filter() === "done") return todos.filter((todo) => !todo.done);
+    if (filter() === "active") return todos.filter((todo) => !todo.done);
+    if (filter() === "done") return todos.filter((todo) => todo.done);
     return todos;
   };
 
@@ -69,14 +69,14 @@ export default function App() {
         class={{ selected: filter() === "active" }}
         onClick={() => setFilter("active")}
       >
-        完了
+        未完了
       </button>
       <button
         type="button"
         class={{ selected: filter() === "done" }}
         onClick={() => setFilter("done")}
       >
-        未完了
+        完了
       </button>
 
       <p>残り{remaining()}件</p>
