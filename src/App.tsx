@@ -32,8 +32,10 @@ export default function App() {
     });
   };
   const deletedTodo = (id: number) => {
-    setTodo((draft) => draft.filter((item) => item.id !== id))
-  }
+    setTodo((draft) => draft.filter((item) => item.id !== id));
+  };
+
+  const remaining = () => todos.filter((todo) => !todo.done).length;
 
   return (
     <>
@@ -46,6 +48,8 @@ export default function App() {
         <button type="submit">追加</button>
       </form>
 
+      <p>残り{remaining()}件</p>
+
       <ul>
         <For each={todos}>
           {(todo) => (
@@ -55,7 +59,7 @@ export default function App() {
                 checked={todo.done}
                 onChange={() => toggleTodo(todo.id)}
               />
-              <span class={{ done: todo.done}}>{todo.text}</span>
+              <span class={{ done: todo.done }}>{todo.text}</span>
               <button onClick={() => deletedTodo(todo.id)}>削除</button>
             </li>
           )}
