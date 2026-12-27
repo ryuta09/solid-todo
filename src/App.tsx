@@ -7,12 +7,15 @@ type Todo = {
   done: boolean;
 };
 
+type Filter = "all" | "active" | "done";
+
 export default function App() {
   const [todos, setTodo] = createStore<Todo[]>([
     { id: 1, text: "Solid.js学習中", done: false },
     { id: 2, text: "買い物", done: false },
   ]);
   const [text, setText] = createSignal("");
+  const [filter, setFilter] = createSignal<Filter>("all");
 
   const addTodo = (event: SubmitEvent) => {
     event.preventDefault();
@@ -37,6 +40,12 @@ export default function App() {
 
   const remaining = () => todos.filter((todo) => !todo.done).length;
 
+  const visibleTodos = () => {
+    if (filter() === "active") return todos.filter((todo) => todo.done);
+    if (filter() === "done") return todos.filter((todo) => !todo.done);
+    return todos;
+  };
+
   return (
     <>
       <form onSubmit={addTodo}>
@@ -48,10 +57,32 @@ export default function App() {
         <button type="submit">追加</button>
       </form>
 
+      <button
+        type="button"
+        class={{ selected: filter() === "all" }}
+        onClick={() => setFilter("all")}
+      >
+        すべて
+      </button>
+      <button
+        type="button"
+        class={{ selected: filter() === "active" }}
+        onClick={() => setFilter("active")}
+      >
+        完了
+      </button>
+      <button
+        type="button"
+        class={{ selected: filter() === "done" }}
+        onClick={() => setFilter("done")}
+      >
+        未完了
+      </button>
+
       <p>残り{remaining()}件</p>
 
       <ul>
-        <For each={todos}>
+        <For each={visibleTodos()}>
           {(todo) => (
             <li>
               <input
