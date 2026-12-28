@@ -1,4 +1,4 @@
-import { createSignal, createStore, For } from "solid-js";
+import { createEffect, createSignal, createStore, For } from "solid-js";
 import "./App.css";
 
 type Todo = {
@@ -9,11 +9,14 @@ type Todo = {
 
 type Filter = "all" | "active" | "done";
 
+const loadTodos = (): Todo[] => {
+  const saved = localStorage.getItem("todos");
+  if (!saved) return [];
+  return JSON.parse(saved);
+};
+
 export default function App() {
-  const [todos, setTodo] = createStore<Todo[]>([
-    { id: 1, text: "Solid.js学習中", done: false },
-    { id: 2, text: "買い物", done: false },
-  ]);
+  const [todos, setTodo] = createStore<Todo[]>(loadTodos());
   const [text, setText] = createSignal("");
   const [filter, setFilter] = createSignal<Filter>("all");
 
@@ -45,6 +48,13 @@ export default function App() {
     if (filter() === "done") return todos.filter((todo) => todo.done);
     return todos;
   };
+
+  createEffect(
+    () => JSON.stringify(todos),
+    (json) => {
+      localStorage.setItem("todos", json);
+    },
+  );
 
   return (
     <>
