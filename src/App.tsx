@@ -1,16 +1,11 @@
 import { createEffect, createSignal, createStore, For } from "solid-js";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
-import { Checkbox } from "~/components/ui/checkbox";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card";
 
 import "./App.css";
-
-type Todo = {
-  id: number;
-  text: string;
-  done: boolean;
-};
+import { Todo } from "./type";
+import TodoItem from "./components/TodoItem";
 
 type Filter = "all" | "active" | "done";
 
@@ -101,20 +96,11 @@ export default function App() {
         <ul class="flex flex-col gap-3 mt-4">
           <For each={visibleTodos()}>
             {(todo) => (
-              <li class="flex items-center gap-2">
-                <Checkbox
-                  checked={todo.done}
-                  onCheckedChange={() => toggleTodo(todo.id)}
-                />
-                <span class={{ done: todo.done }}>{todo.text}</span>
-                <Button
-                  onClick={() => deletedTodo(todo.id)}
-                  variant={"destructive"}
-                  class="ml-auto"
-                >
-                  削除
-                </Button>
-              </li>
+              <TodoItem
+                todo={todo}
+                onChecked={() => toggleTodo(todo.id)}
+                onDeleted={() => deletedTodo(todo.id)}
+              />
             )}
           </For>
         </ul>
