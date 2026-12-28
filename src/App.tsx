@@ -1,4 +1,9 @@
 import { createEffect, createSignal, createStore, For } from "solid-js";
+import { Button } from "~/components/ui/button";
+import { Input } from "~/components/ui/input";
+import { Checkbox } from "~/components/ui/checkbox";
+import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card";
+
 import "./App.css";
 
 type Todo = {
@@ -57,55 +62,63 @@ export default function App() {
   );
 
   return (
-    <>
-      <form onSubmit={addTodo}>
-        <input
-          type="text"
-          value={text()}
-          onInput={(e) => setText(e.currentTarget.value)}
-        />
-        <button type="submit">追加</button>
-      </form>
+    <Card class="max-w-150 mx-auto mt-10">
+      <CardHeader>
+        <CardTitle>Todo</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <form onSubmit={addTodo} class="flex items-center gap-1">
+          <Input
+            type="text"
+            value={text()}
+            onValueChange={(value) => setText(value)}
+          />
+          <Button type="submit">追加</Button>
+        </form>
+        <div class="flex gap-2 mt-4">
+          <Button
+            variant={filter() === "all" ? "default" : "outline"}
+            onClick={() => setFilter("all")}
+          >
+            すべて
+          </Button>
+          <Button
+            variant={filter() === "active" ? "default" : "outline"}
+            onClick={() => setFilter("active")}
+          >
+            未完了
+          </Button>
+          <Button
+            variant={filter() === "done" ? "default" : "outline"}
+            onClick={() => setFilter("done")}
+          >
+            完了
+          </Button>
+        </div>
 
-      <button
-        type="button"
-        class={{ selected: filter() === "all" }}
-        onClick={() => setFilter("all")}
-      >
-        すべて
-      </button>
-      <button
-        type="button"
-        class={{ selected: filter() === "active" }}
-        onClick={() => setFilter("active")}
-      >
-        未完了
-      </button>
-      <button
-        type="button"
-        class={{ selected: filter() === "done" }}
-        onClick={() => setFilter("done")}
-      >
-        完了
-      </button>
+        <p class="mt-4">残り{remaining()}件</p>
 
-      <p>残り{remaining()}件</p>
-
-      <ul>
-        <For each={visibleTodos()}>
-          {(todo) => (
-            <li>
-              <input
-                type="checkbox"
-                checked={todo.done}
-                onChange={() => toggleTodo(todo.id)}
-              />
-              <span class={{ done: todo.done }}>{todo.text}</span>
-              <button onClick={() => deletedTodo(todo.id)}>削除</button>
-            </li>
-          )}
-        </For>
-      </ul>
-    </>
+        <ul class="flex flex-col gap-3 mt-4">
+          <For each={visibleTodos()}>
+            {(todo) => (
+              <li class="flex items-center gap-2">
+                <Checkbox
+                  checked={todo.done}
+                  onCheckedChange={() => toggleTodo(todo.id)}
+                />
+                <span class={{ done: todo.done }}>{todo.text}</span>
+                <Button
+                  onClick={() => deletedTodo(todo.id)}
+                  variant={"destructive"}
+                  class="ml-auto"
+                >
+                  削除
+                </Button>
+              </li>
+            )}
+          </For>
+        </ul>
+      </CardContent>
+    </Card>
   );
 }
